@@ -2,20 +2,23 @@ import { useEffect, useState } from 'react'
 import { Folder } from './components/folder'
 import { Note, NoteHeader, NoteItem, NoteLink } from './components/note'
 
-import amis1 from './assets/amis-1.png'
-import amis2 from './assets/amis-2.png'
-import amis3 from './assets/amis-3.png'
-import baybayin from './assets/baybayin.png'
-import talahanayan1 from './assets/talahanayan-1.png'
-import talahanayan2 from './assets/talahanayan-2.png'
-import talahanayan3 from './assets/talahanayan-3.png'
+import amis1 from './assets/amis-1.webp'
+import amis2 from './assets/amis-2.webp'
+import amis3 from './assets/amis-3.webp'
+import baybayin from './assets/baybayin.webp'
+import talahanayan1 from './assets/talahanayan-1.webp'
+import talahanayan2 from './assets/talahanayan-2.webp'
+import talahanayan3 from './assets/talahanayan-3.webp'
 import cer1 from './assets/cer.gif';
-import emu1 from './assets/emu1.png';
-import emu2 from './assets/emu2.png';
-import emu3 from './assets/emu3.png';
-import farm1 from './assets/farm1.png';
-import farm2 from './assets/farm2.png';
-import farm3 from './assets/farm3.png';
+import emu1 from './assets/emu1.webp';
+import emu2 from './assets/emu2.webp';
+import emu3 from './assets/emu3.webp';
+import farm1 from './assets/farm1.webp';
+import farm2 from './assets/farm2.webp';
+import farm3 from './assets/farm3.webp';
+import open3862 from './assets/open386-2.webp';
+import open3863 from './assets/open386-3.webp';
+import open3864 from './assets/open386-4.webp';
 
 import './App.css'
 
@@ -25,7 +28,8 @@ const initialFolders: folderProps[] = [
   { id: 3, title: 'baybay.in', image: [baybayin], route: 'https://github.com/clarencelubrin/baybayin-script-recognition' },
   { id: 4, title: 'certificate entity recognition', image: [cer1], route: 'https://github.com/clarencelubrin/certificate-entity-recognition'},
   { id: 5, title: 'talahanayan', image: [talahanayan3, talahanayan2, talahanayan1], route: 'https://talahanayan.vercel.app/' },
-  { id: 6, title: 'farm to table', image: [farm3, farm2, farm1], route: 'https://github.com/clarencelubrin/farm-to-table' }
+  { id: 6, title: 'farm to table', image: [farm3, farm2, farm1], route: 'https://github.com/clarencelubrin/farm-to-table' },
+  { id: 7, title: 'open386', image: [ open3864,  open3863, open3862], route: 'https://github.com/clarencelubrin/open386' }
 ];
 
 type folderProps = {
@@ -48,7 +52,7 @@ function App() {
   }
 
   useEffect(() => {
-    const allImages = folders.flatMap(folder => folder.image);
+    const allImages = initialFolders.flatMap(folder => folder.image);
     let loadedCount = 0;
 
     if (allImages.length === 0) {
@@ -66,7 +70,7 @@ function App() {
       };
       img.src = src;
     });
-  }, [folders]);
+  }, []); // preload once, not again every time a folder is brought to the front
 
   if (!imagesLoaded) {
     return <div className='p-4 ps-6 h-screen'>Loading images...</div>;
@@ -75,8 +79,8 @@ function App() {
     <div className='overflow-hidden relative h-screen w-screen'>
       <Note className='absolute top-[8px] left-[8px] z-10 bg-[#'>
         <NoteHeader title="clarence.lubrin" />
-        <NoteItem text="I like to create programs that are" />
-        <NoteItem text="useful and beautiful." />
+        <NoteItem text="culubrin@up.edu.ph" />
+        <NoteLink text="github.com/clarencelubrin" route="https://github.com/clarencelubrin" />
       </Note>
       <Note className='absolute bottom-[16px] left-[8px] z-10'>
         <NoteHeader title="portfolio" />
@@ -90,7 +94,10 @@ function App() {
           />
         ))}
       </Note>
-      {folders.map((folder) => (
+      {/* Render order stays fixed and stacking is done with z-index, so bringing a
+          folder to the front doesn't move its DOM node (which tears down and
+          re-rasterizes its blurred layers right as the drag starts). */}
+      {initialFolders.map((folder) => (
           <Folder 
             key={folder.id}
             id={folder.id}
@@ -99,6 +106,7 @@ function App() {
             route={folder.route}
             setFolderToFront={setFolderToFront}
             activeFolders={activeFolders}
+            zIndex={folders.findIndex(f => f.id === folder.id) + 1}
           />
       ))}
     </div>

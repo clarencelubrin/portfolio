@@ -1,7 +1,7 @@
 import { Folder } from '../components/folder'
-import amis1 from '../assets/amis-1.png'
-import amis2 from '../assets/amis-2.png'
-import amis3 from '../assets/amis-3.png'
+import amis1 from '../assets/amis-1.webp'
+import amis2 from '../assets/amis-2.webp'
+import amis3 from '../assets/amis-3.webp'
 
 import before1 from '../assets/amis-blog/before-1.png';
 import before2 from '../assets/amis-blog/before-2.png';
