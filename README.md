@@ -1,54 +1,77 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# clarence.lubrin
 
-Currently, two official plugins are available:
+<sub>Portfolio of Clarence Lubrin. Projects are folders on a desktop that you can drag around, hover and open.</sub>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[![Live: clarencelubrin.vercel.app](https://img.shields.io/badge/live-clarencelubrin.vercel.app-black.svg?logo=vercel)](https://clarencelubrin.vercel.app)
+![Language: TypeScript](https://img.shields.io/badge/language-TypeScript-3178C6.svg?logo=typescript&logoColor=white)
+![React 19](https://img.shields.io/badge/react-19-61DAFB.svg?logo=react&logoColor=black)
+![Vite 6](https://img.shields.io/badge/vite-6-646CFF.svg?logo=vite&logoColor=white)
 
-## Expanding the ESLint configuration
+</div>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+This is the source of my portfolio site, a single-page app written in React and TypeScript. The home page is a dotted desktop with a note that lists my projects and one draggable folder per project. Each folder holds up to three screenshots that fan out while you hold it.
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+The goal is a portfolio that shows the work before it describes it. The site has two routes: the desktop at `/`, and a case study of the UPLB AMIS redesign at `/portfolio/amis`.
+
+## Requirements
+
+| Package | Needed for |
+|---|---|
+| Node.js 18, 20 or 22+ | running Vite 6 |
+| Yarn 1.22 | installing the packages (`packageManager` in `package.json`) |
+
+## Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/clarencelubrin/portfolio.git
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+cd portfolio
 ```
+
+### 2. Install the packages
+
+```bash
+yarn install
+```
+
+## Build
+
+Run the development server with hot reload.
+```
+yarn dev
+```
+
+Build for production. This type-checks the project and writes the site to `dist/`.
+```
+yarn build
+```
+
+Preview the production build locally.
+```
+yarn preview
+```
+
+Run the linter.
+```
+yarn lint
+```
+
+## Deployment
+
+The site is deployed on Vercel from the `main` branch. `vercel.json` rewrites every path
+to `/`, so opening `/portfolio/amis` directly still loads the app.
+
+## Built with
+
+- [React](https://react.dev) and [React Router](https://reactrouter.com)
+- [Vite](https://vite.dev) with the SWC plugin
+- [Tailwind CSS](https://tailwindcss.com)
+- [Framer Motion](https://www.framer.com/motion/)
+- [Lucide](https://lucide.dev) icons
+- [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)
